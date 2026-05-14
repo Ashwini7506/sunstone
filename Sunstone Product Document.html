@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sunstone Employment Readiness — Product Document</title>
+<style>
+@page {
+  size: A4;
+  margin: 18mm 18mm 22mm 18mm;
+  @bottom-center {
+    content: counter(page);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 9pt;
+    color: #888;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.55;
+  color: #0a0a0a;
+  margin: 0;
+  padding: 0;
+}
+h1 {
+  font-size: 32pt;
+  font-weight: 800;
+  margin: 0 0 16pt 0;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+h2 {
+  font-size: 20pt;
+  font-weight: 700;
+  margin: 28pt 0 4pt 0;
+  padding-bottom: 4pt;
+  border-bottom: 1px solid #2D5BFF;
+  letter-spacing: -0.01em;
+  page-break-after: avoid;
+}
+h3 {
+  font-size: 13pt;
+  font-weight: 700;
+  margin: 18pt 0 6pt 0;
+  letter-spacing: -0.005em;
+  page-break-after: avoid;
+}
+h4 {
+  font-size: 11pt;
+  font-weight: 700;
+  margin: 12pt 0 4pt 0;
+  page-break-after: avoid;
+}
+p { margin: 8pt 0; }
+ul, ol { margin: 8pt 0; padding-left: 20pt; }
+li { margin: 4pt 0; }
+strong { font-weight: 700; }
+em { font-style: italic; }
+hr { display: none; }
+a { color: #2D5BFF; text-decoration: none; }
+a:hover { text-decoration: underline; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12pt 0;
+  font-size: 9.5pt;
+  page-break-inside: auto;
+}
+thead { display: table-header-group; }
+tr { page-break-inside: avoid; }
+th {
+  background: #14213d;
+  color: #ffffff;
+  text-align: left;
+  padding: 7pt 10pt;
+  font-weight: 600;
+  font-size: 9.5pt;
+}
+td {
+  padding: 7pt 10pt;
+  border-bottom: 1px solid #e0e0e0;
+  vertical-align: top;
+}
+tr:nth-child(even) td { background: #f8f9fa; }
+code {
+  font-family: 'SF Mono', Menlo, Consolas, monospace;
+  background: #f1f3f5;
+  padding: 1pt 4pt;
+  border-radius: 3pt;
+  font-size: 9pt;
+}
+pre {
+  background: #f1f3f5;
+  padding: 10pt;
+  border-radius: 4pt;
+  overflow-x: auto;
+  font-size: 9pt;
+  line-height: 1.4;
+}
+pre code {
+  background: transparent;
+  padding: 0;
+}
+blockquote {
+  border-left: 3px solid #2D5BFF;
+  background: #eaf0ff;
+  margin: 12pt 0;
+  padding: 10pt 14pt;
+  font-style: italic;
+  color: #1a1a1a;
+}
+img {
+  max-width: 100%;
+  height: auto;
+  margin: 10pt 0;
+  border: 1px solid #e0e0e0;
+  border-radius: 6pt;
+  page-break-inside: avoid;
+}
+/* Page break heuristics */
+h2 { page-break-before: auto; }
+h3, h4 { page-break-after: avoid; }
+table, pre, blockquote, img { page-break-inside: avoid; }
+</style>
+</head>
+<body>
+<h1>Sunstone Employment Readiness — Product Document</h1>
+<h2>Objective</h2>
+<p>Sunstone already has the three things that make this work — 50+ partner colleges, around 20,000 students, and a money model (Pay-After-Placement) that loses money if students don't get placed. Data, distribution, and a direct reason to care, all in one company. No other Indian player has this combination.</p>
+<p>The product replaces CGPA with a new signal recruiters can actually trust. The signal is built per student, tied to the job they want, and shown in three places:</p>
+<ul>
+<li>The student sees it on their daily screen</li>
+<li>The placement team sees it on their console</li>
+<li>The recruiter sees it on a verified link they can open in one click</li>
+</ul>
+<p>It uses data Sunstone already collects (grades, attendance, feedback, placement records) plus one new stream — what the student does in the daily quest. Nothing else needs to be brought in.</p>
+<p>This moves four numbers at the same time:</p>
+<ul>
+<li><strong>Placement rate up.</strong> A 5-point lift across the network is worth around ₹75 Cr (tuition is 10× monthly salary).</li>
+<li><strong>Salary at placement up.</strong> A 20% lift is worth around ₹140 Cr.</li>
+<li><strong>Cost of finding recruiters down.</strong> Better students bring recruiters in by themselves. The outbound recruiter team becomes a smaller line.</li>
+<li><strong>Cost of placement ops down.</strong> Manual Excel work moves into the system. The same team handles more students as the network grows.</li>
+</ul>
+<p>No other product on Sunstone's roadmap moves all four at once.</p>
+<hr />
+<h2>Problem</h2>
+<p>Three sides have moved away from each other.</p>
+<p>College measures CGPA and attendance. Recruiters stopped trusting those signals two years ago. Students stopped engaging with classes long before that — their attention span on passive content is under 8 seconds, and ChatGPT is open on the other tab while the lecture plays.</p>
+<ul>
+<li>CGPA, course completion, attendance — none of it captures what recruiters now want: projects shipped, problems solved, peer feedback, growth across four years</li>
+<li>AI made it worse — it screens resumes before humans, gives every student the same generic output, and killed the entry-level generalist jobs that Tier 2/3 cohorts used to default into</li>
+<li>Cross-stream career ambition is now normal — ECE wants PM, BBA wants Data Science, Mech wants SWE — and the college around them has no path, no peer reference, no curriculum for it</li>
+</ul>
+<p>The college around them still assumes they will take their stream's default job. There is no path inside the system for the career they actually want. They look at IIT and BITS students closing those roles, decide they can't compete, and silently disengage. For Sunstone this is direct money loss — every unplaced student is revenue loss plus refund, around ₹75–140 Cr a year sitting in this gap.</p>
+<hr />
+<h2>Solution</h2>
+<p>A career growth system where the path comes from the college's own placement history, not a generic job list. One product, three sides — the student gets a daily quest, Sunstone gets one place to run placements across all colleges, the recruiter gets a verified credential that opens inside their existing hiring tools.</p>
+<h3>For the student</h3>
+<p>A path built around them. Where they start, where they want to go, what their college actually places into — all of it feeds the quest tree.</p>
+<ul>
+<li>The path is built per student — college's past recruiters, starting semester, target job, current skill level, and gaps. Foundation first (Excel / SQL / Power BI / AI tools), then it branches by job with alumni stories, short fit-check questions, and a one-line read on how close they are to the target role</li>
+<li>Main quest = jobs their college actually hires for. Side quest = the dream job their college doesn't recruit for, with a clear honesty note ("PM is great. Your college doesn't get PM recruiters. You're walking this alone."). Switching paths does not reset their progress</li>
+<li>One screen, one task a day. Peer comparison stays inside their own college, so they see how their placed seniors did — not an unreachable IIT/BITS bar</li>
+<li>A mix of hard, easy, and free days. Skipping shows the placement date moving — no shame, just the math</li>
+<li>Real money rewards on milestones, biggest during the resume-building stretch where most students quit by Month 2</li>
+<li>Portfolio fills itself as they work — every quest output, peer rating, and external certificate auto-tagged. Resume rebuilds per job, and rebuilds again 7 to 14 days before a known recruiter visits campus</li>
+<li>Real jobs surface as they go — experiences in Year 1–2, paid internships in Year 3, full-time in Year 4. Applications track themselves; Day 5 and Day 10 nudges go out; Day 14 with no reply is auto-closed as "rejected, move on"</li>
+<li>If a student goes 7 days quiet or the Score drops 10+ points, the counsellor is auto-connected. In Sem 7 the daily mode kicks in with mock interviews. Their verified credential is a single public link they can share anywhere</li>
+</ul>
+<p>The student does not pick from a menu of courses. They walk a sequenced path built around them, with real closure at every dead end.</p>
+<h3>For Sunstone</h3>
+<p>The same student activity becomes one place to run placements across all 50+ colleges — what today lives in 50 Excel files.</p>
+<ul>
+<li>Four data streams in one platform — daily quest activity, grades and attendance from the college LMS, student happiness and counsellor feedback, and placement outcomes</li>
+<li>Placement coordinator's screen — weekly list of students at risk with the reason next to each name, one click to send to a counsellor, every intervention tracked. Roughly 60% of their Excel time disappears</li>
+<li>HQ dashboard — 50+ campus tiles, a quick health score per campus, drill down to a single student. CEO asks how the quarter is going — answer in 5 minutes, not 3 days</li>
+<li>Quest content (lessons, scorecards, alumni stories) is written by AI but reviewed by a human before students see it. Review SLA under 48 hours; if the queue backs up, new content pauses. No silent auto-publishing</li>
+<li>Placements record themselves from three sources — coordinator, student, and the recruiter's hiring tool. Score updates only when at least 2 of 3 agree; conflicts go to a manual queue</li>
+<li>Every Score change, every data access, every formula version is logged and cannot be edited later. Right-to-erasure cascades across all pipelines</li>
+</ul>
+<p>The internal system is not a separate dashboard. It is the same engine students use, shown through the view placement teams need.</p>
+<h3>For the recruiter</h3>
+<p>A signed credential that travels into the recruiter's hiring funnel. No signup. No new tool to learn.</p>
+<ul>
+<li>One public link per student per job. Click it from the resume → see Sunstone Verified seal, the Score with context, 3 to 5 evidence items, and the tailored resume. No login</li>
+<li>Signature on every credential — fakes fail to verify. Student can switch it off in under 60 seconds if they want it hidden</li>
+<li>ATS plug-in for Workday, Greenhouse, Naukri, Lever, Zoho. When a Sunstone student applies through the recruiter's normal channel, the Score and evidence summary land inside the recruiter's own hiring tool within 60 seconds. Match accuracy held above 99%</li>
+<li>Optional lookup page — recruiter can verify any credential URL without signing up. Signing up unlocks searching by student name and setting up ATS plug-ins</li>
+<li>Placements get reported back through three channels (ATS, student, coordinator). Score only updates when at least 2 of 3 agree. Over time the signal gets sharper and recruiter trust grows on its own</li>
+</ul>
+<p>The recruiter does no extra work and signs up for nothing — and still gets a far stronger signal than CGPA or resume keywords on every Sunstone applicant.</p>
+<h3>What all three get from one system</h3>
+<p>One engine — builds the student's path, gives Sunstone one place to run placements across colleges, and outputs the credential a recruiter trusts. No separate tools, no duplicate data, no second-side onboarding. Sunstone is the only Indian company with the data, the colleges, and the money model in one place. That is why this works here and nowhere else.</p>
+<hr />
+<h2>User Journey</h2>
+<p>Full branching flow — student journey from sign-up to verified placement, with Sunstone-side evaluation and Recruiter-side verification converging at Outcome Verification.</p>
+<p>🔗 <strong>Miro board:</strong> https://miro.com/app/board/uXjVHT1aqsA=</p>
+<hr />
+<h2>Design Tradeoffs</h2>
+<p>The deliberate calls we made — what we picked and why.</p>
+<h3>For the student</h3>
+<p>Stickiness is the existential question. The student already has YouTube, LeetCode, a social life. Sunstone has to be what those can't.</p>
+<ul>
+<li>Real cash rewards, not badges or points</li>
+<li>10% planned free days in the mix — students have lives, daily forced grind kills them by Month 2</li>
+<li>Cadence by year — opt-in in Y1–2, weekly Y3, daily Y4</li>
+<li>Peer comparison scoped to own college, never IIT/BITS — benchmark has to be winnable</li>
+<li>No parental dashboards, no streak shame, no surveillance — a product students tell friends about, not hide from</li>
+</ul>
+<h3>For Sunstone</h3>
+<p>The internal product is for professionals running placements at scale, not consumer UX.</p>
+<ul>
+<li>Per-college quest trees, not generic content — generic is what YouTube does for free</li>
+<li>AI-generated content with mandatory human review on every item — quality has to survive legal review</li>
+<li>2-of-3 outcome verification before any Score recalibration — keeps the Score honest</li>
+<li>No celebratory or motivational UI — fast, honest, out of the way</li>
+</ul>
+<h3>For the recruiter</h3>
+<p>The recruiter surface is a credential bureau, not a hiring tool. The recruiter never has to onboard.</p>
+<ul>
+<li>Credential URL travels into the recruiter's existing funnel — no signup</li>
+<li>ATS enrichment plugs into Workday / Greenhouse / Naukri / Lever / Zoho</li>
+<li>Verify-only, no browsing — recruiters cannot roam the student database</li>
+<li>Public Score over login-gated — credential has to function as a recognisable signal at scale</li>
+</ul>
+<hr />
+<h2>Business Impact, TAM &amp; Beachhead</h2>
+<h3>TAM</h3>
+<ul>
+<li>India has ~4.3 crore students in higher education (AISHE 2021–22). About 3.4 crore are undergrads — the absolute ceiling.</li>
+<li>Engineering alone has 12.5 lakh B.Tech seats filled in 2024–25, across 4,000+ AICTE-approved colleges. This is where Sunstone's quest model maps most directly.</li>
+<li>Tier 2/3 students place at 50–75% with ₹3–8 LPA packages — versus 85–95% and ₹8–25 LPA at Tier 1. The gap is exactly what Sunstone's Score is built to close.</li>
+<li>India's edtech market is ~$10 Bn today, projected ~$30 Bn by 2030. Career and placement tech is the fastest-growing slice.</li>
+<li>Sunstone today: 50+ partner colleges, ~20,000 students on Pay-After-Placement, 200+ recruiters already empanelled. Data, colleges, and money model — all in one company. No other Indian player has this combination.</li>
+<li>Headroom: Sunstone is in ~50 of India's 4,000+ engineering colleges. A 5–10% network expansion over 3–5 years makes this the default placement spine for Tier 2/3 India.</li>
+</ul>
+<h3>Beachhead</h3>
+<p><strong>Phase 1 — Tier 2/3 Sunstone students chasing cross-stream careers (now).</strong> ECE wanting PM, BBA wanting Data Science, Mech wanting SWE. They are the most demoralised by IIT/BITS comparisons and the cohort whose placement gap directly hits Sunstone's revenue. Active on LinkedIn, Reddit, Discord — high word-of-mouth velocity once one cohort lands placements. Win here first; without a strong student base, there is nothing to show recruiters.</p>
+<p><strong>Phase 2 — Recruiters (Year 2).</strong> Once 2–3 partner recruiters publicly hire through the credential, the recruiter side opens. Target: hiring managers at Indian startups and mid-size companies tired of resume keyword games. They are not the beachhead — they are the unlock that makes the business defensible.</p>
+<h3>Projected Impact</h3>
+<p>Tuition = 10× monthly salary at placement. Math on the current 20,000-student base.</p>
+<table>
+<thead>
+<tr>
+<th>Lever</th>
+<th>What changes</th>
+<th>Year-1 impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Placement rate ↑</td>
+<td>5 points across the network</td>
+<td>≈ <strong>₹75 Cr</strong> more tuition</td>
+</tr>
+<tr>
+<td>Salary at placement ↑</td>
+<td>20% lift in average salary</td>
+<td>≈ <strong>₹140 Cr</strong> more tuition (compounds via 10×)</td>
+</tr>
+<tr>
+<td>Outbound recruiter cost ↓</td>
+<td>Recruiters come inbound; outbound team shrinks</td>
+<td>Direct OPEX cut</td>
+</tr>
+<tr>
+<td>Placement-ops cost ↓</td>
+<td>Coordinator Excel work moves into the system</td>
+<td>Same team handles 2–3× more students</td>
+</tr>
+</tbody>
+</table>
+<p>No other product on the roadmap moves all four at once.</p>
+<p><strong>Sources:</strong> <a href="https://aishe.gov.in/aishe-final-report/">AISHE 2021–22</a> · <a href="https://www.aicte-india.org/bureaus/approval/approal-process-2024-25">AICTE 2024–25</a> · <a href="https://www.statista.com/statistics/1278197/india-edtech-industry-value/">India EdTech Outlook (Statista)</a> · <a href="https://sunstone.in/">Sunstone PAP</a></p>
+<hr />
+<h2>Features — What We Built</h2>
+<p>Honest scope. End-to-end real for one user; not yet polished for the next 19,999.</p>
+<h3>For the student</h3>
+<p>The prototype we shipped covers the full student loop — signup, onboarding, questionnaire, Score, plan, daily quest, submit, Score updates. The pipes are real. The polish is uneven.</p>
+<ul>
+<li><strong>Real end-to-end flow.</strong> Supabase auth → growthspace creation → 16-question onboarding → LLM skill rater reads answers against the role's expected skills → P3 Score engine computes a per-job Score → milestone planner generates a 3-phase plan → quest gen produces the first 15 quests with lesson + scorecard + task + reflection → daily Pulse surfaces one task → student submits with reflection + self-rated difficulty → SkillEvent inserts → SkillRatings recompute → Score updates → next quest selected</li>
+<li><strong>Smart Portfolio auto-fills</strong> from every questionnaire answer (cleaned from raw JSON to human prose), every quest output, every external import (stub today, GitHub / Coursera coming next)</li>
+<li><strong>Dashboard, Today's Task, Quests list, Portfolio, Settings</strong> all rendered with the Bento-style design system (royal blue + rust accents, white surfaces, Inter typography). Skill Ladder UI shows current rating + level threshold per skill, sorted by gap</li>
+<li><strong>Honest limits.</strong> Quest content quality is uneven — the LLM drifts without fine-tuning, particularly for roles outside Product Manager. File-upload on quest submission is a stub. Mock interviews not wired yet. The Score formula is v2 (deterministic, confidence-weighted) — calibration against real placement outcomes is V2 work</li>
+</ul>
+<p><img alt="Student — Sunstone Career Dashboard" src="prototypes/student-career-dashboard.png" /></p>
+<h3>For Sunstone</h3>
+<p>The internal layer is designed; partially wired in V1. The vision is what changes the operating model — a chatbot over a consolidated relational DB, so coordinators stop opening Excel and HQ stops waiting 3 days for reports.</p>
+<ul>
+<li><strong>Four data pipelines designed.</strong> Engagement (real-time stream from quest activity — wired in V1), Academic (LMS daily batch — designed), Happiness (NPS + counsellor — designed), Employability (Score outputs + verified outcomes — real in V1). Goal: one consolidated relational DB feeding everything else</li>
+<li><strong>Chatbot over the data.</strong> Vision is plain-English query — "show me Sem 5 ECE students at JECRC who skipped 7+ days last week and dropped 10+ Score points" → ranked list with trigger reasons. Auto-generates campus-specific reports for HQ. This is the surface that replaces Priya's Excel work. V1 has the data, the dashboard is wireframed, the chatbot is the next slice</li>
+<li><strong>Coordinator console + Multi-campus dashboard wireframed in Stitch</strong>, designed against real personas (Priya the campus coordinator, Rakesh the HQ lead). At-risk list ranked, one-click counsellor referral, intervention tracker, drill-down from campus → cohort → student</li>
+<li><strong>Quest Generation Model with HITL review queue.</strong> F5 designed end-to-end with eval gates (factuality ≥95%, hallucination &lt;2%, reviewer agreement ≥90%, SLA &lt;48 hr). V1 runs single-reviewer; full HITL queue with multi-reviewer + auto-pause is V1.x</li>
+<li><strong>Honest limits.</strong> Multi-campus dashboard exists in Stitch, not yet in the live app. Drift monitoring + DPDP audit view designed in PRD, not wired in V1. The relational-DB consolidation + chatbot is the headline V2 lift</li>
+</ul>
+<p><img alt="Sunstone — Multi-Campus Dashboard (HQ view)" src="prototypes/sunstone-multi-campus.png" /></p>
+<h3>For the recruiter</h3>
+<p>The credential bureau side is the smallest in V1 by code, the biggest by leverage. Score lands inside the recruiter's existing funnel — not as a sortable number, but as a per-job confidence-banded signal that updates after every interview stage.</p>
+<ul>
+<li><strong>Per-job-specific Employment Readiness Score.</strong> Same student gets 90 for PM and 10 for SWE on the same evidence, because the Score reads the portfolio against the role's actual skill weights. Generated live in V1 from real SkillRating data; surfaced today on the student dashboard</li>
+<li><strong>Dynamic per-stage Score update (design).</strong> The Score in V1 updates on questionnaire / quest completion / peer verification / external import. In V1.x it also updates after each recruiter interaction — screening result, interview feedback, test score — so shortlisting at round 2 is on a Score that reflects what the recruiter has actually seen, not the static resume signal. This is the recruiter's killer feature</li>
+<li><strong>Verified Credential URL (designed).</strong> Signed public URL per student per job role with Ed25519 anti-tamper; Sunstone Verified seal + Score with confidence band + 3–5 evidence highlights + tailored resume link. Consent-revocable in under 60 seconds. Designed and routed; the public page is V1.x</li>
+<li><strong>ATS Enrichment (designed).</strong> Workday in V1, then Greenhouse / Naukri / Lever / Zoho in V1.x. Sunstone applicant's record gets Score badge + evidence summary inside the recruiter's existing ATS within 60 seconds of application. Match accuracy held above 99%</li>
+<li><strong>Honest limits.</strong> Credential URL is designed but not yet a public route — student dashboard exposes the Score internally. ATS enrichment is V1.x — depends on partnerships. Dynamic per-stage update requires outcome-capture infra (2-of-3 verification with ATS webhook + student self-report + coordinator submission) — partially wired in V1</li>
+</ul>
+<p><img alt="Recruiter — Verified Credential / Smart Portfolio view" src="prototypes/recruiter-smart-portfolio.png" /></p>
+<hr />
+<h2>Tradeoffs</h2>
+<p>Engineering and product compromises we made for V1. Each one = what we picked, why, what we lose, what V2 fixes.</p>
+<h3>1. Why fine-tuning the LLM is critical</h3>
+<p>V1 runs base Llama 3.1 70B via OpenRouter with a 2000-word system prompt + 29-chunk RAG corpus. It works. It does not scale.</p>
+<ul>
+<li>Base model has no structural memory of Sunstone's pedagogy. Every call re-injects the full prompt — slow, expensive, drift-prone</li>
+<li>The model drifts run-to-run. Ban "hypothetical" → it invents fake internal company data. Patch one drift → another appears. Prompt engineering is firefighting</li>
+<li>Output style is inconsistent. Same prompt produces high-quality and low-quality quests in two consecutive runs</li>
+<li>Voice cannot be locked. Project-Ashwini mentor tone requires hundreds of curated examples baked into weights, not bolted onto a prompt</li>
+</ul>
+<p>V2: curate 200–500 hand-written Sunstone quests (full lesson + scorecard + task + reflection in the actual voice). LoRA fine-tune Llama 3.1 8B locally on MLX, deploy on Together AI. Inference prompt drops from 2000 words to 100. Cost drops 5–10×. Structure, voice, constraints baked into weights — drift falls dramatically.</p>
+<p>Why deferred: 1 week of dataset curation we don't have today.</p>
+<h3>2. Score-to-recruiter partiality</h3>
+<p>Any shortlisting signal discriminates by definition. The honest question is whether ours is <em>less arbitrary and more recoverable</em> than what recruiters use today.</p>
+<ul>
+<li>Today recruiters shortlist on CGPA + college tier + resume keywords. Heavily correlated with privilege, not improvable in months, opaque to the student</li>
+<li>Sunstone Score is per-job, evidence-backed, transparent (every input is shown), improvable in weeks, dynamic across interview stages</li>
+<li>We do not ship Score as a sort key. The credential page shows evidence first, Score as confidence-banded context. ATS enrichment lands the Score as a badge next to the candidate, not as a sortable column in the recruiter's pipeline</li>
+<li>Formula audited quarterly for demographic skew. If a sub-group is systematically under-rated, the formula gets fixed, not the students</li>
+<li>False-negative tracking: students with low Score who succeed at interviews elsewhere feed back into the next formula version</li>
+</ul>
+<p>V2: predictive-validity gates from the Architecture doc — ≥0.6 correlation with verified placement outcomes, calibration breach monitoring, demographic skew alerts. Requires one cohort of real placements to bootstrap.</p>
+<p>Honest acknowledgment: we cannot eliminate partiality. We claim less arbitrary, more recoverable, less correlated with privilege than the status quo.</p>
+<h3>3. Cold-start for late joiners</h3>
+<p>A Sem 7 student joining in placement season has near-zero Sunstone footprint. The system must not punish them for joining late.</p>
+<ul>
+<li>Onboarding for late joiners runs bulk external import first — GitHub, LeetCode, Codeforces, Kaggle, internship LORs, hackathon certificates. Takes ~5 minutes</li>
+<li>LLM rater reads all imports + questionnaire together. Confidence is set per-source — peer-verified internship = high confidence, self-claim with no proof = low confidence</li>
+<li>Diagnostic quests convert claimed skill into verified rating in 30 min. "I know SQL" → 30-min auto-graded test → instant high-confidence SQL rating</li>
+<li>Placement-Year Mode (Sem 7) auto-prioritises highest-ROI quests for skill gaps the resume is thin on. No general grind</li>
+<li>Mocks + tailored resume + Recruiter Tailor activate in Sem 7 — the placement-season toolkit, not the Year 1 quest tree</li>
+</ul>
+<p>Honest limit: a late joiner with no external work and no platform engagement will still score low. We do not pretend otherwise. The credential page is honest about evidence thinness via the confidence band.</p>
+<h3>4. LLM non-determinism and hallucination</h3>
+<p>The LLM enters in two places — skill rater and quest gen. Both can hallucinate. We do not pretend they cannot.</p>
+<ul>
+<li><strong>Confidence in every rating.</strong> LLM emits rating × confidence. Score formula multiplies by confidence. One hallucinated high rating with low confidence does not move the Score meaningfully</li>
+<li><strong>HITL on quest content (F5).</strong> Every quest passes mandatory human review before publishing. SLA &lt;48 hr; if the queue backs up, new content generation auto-pauses. No silent auto-publish under any condition</li>
+<li><strong>Multi-event Score recompute.</strong> A single bad rating gets diluted by quest completions + peer verifications + external imports + recruiter outcomes over time</li>
+<li><strong>Drift monitoring (F8).</strong> KS-test against cohort baseline. If the LLM starts rating systematically higher or lower, alerts fire with runbook links. Model version frozen pending investigation</li>
+<li><strong>Student contest path.</strong> Every rating shows its evidence and reasoning. Student flags wrong rating → manual review queue</li>
+<li><strong>Versioned formula + audit log.</strong> Every Score change attributable. Rollback is a button, not a code change</li>
+</ul>
+<p>V2: fine-tuned model reduces hallucination rate (current target &lt;2%, fine-tune target &lt;0.5%). Drift surface stays the same; values get tighter.</p>
+<h3>5. PM-only RAG corpus in V1</h3>
+<p>RAG enrichment is wired for Product Manager only. The other 7 roles fall through to generic LLM without role-specific grounding.</p>
+<ul>
+<li>Q16 chip-to-role resolver aliases unsupported chips (Marketing, HR, "I want to explore") to Product Manager as fallback</li>
+<li>PM corpus has 29 chunks: frameworks (RICE, AARRR, CIRCLES, JTBD, PRD template), rubrics (what good looks like per skill), approved-quest exemplars, recruiter signals, voice tics</li>
+<li>Other roles use the same prompt + no retrieval grounding. Output works, but is less anchored to role-specific Indian context</li>
+</ul>
+<p>V2: per-role corpora — SWE (DSA, system design, Razorpay / Zerodha engineering blog posts), Data Analyst (SQL tutorials, public datasets), Designer (UI patterns + portfolio rubrics), etc. ~30 chunks per role, curated.</p>
+<p>Why deferred: content is the bottleneck. PM was tackled first because the user has PM content ready; others wait on curation.</p>
+<h3>6. Quest content in a Markdown blob, not dedicated schema columns</h3>
+<p>Lesson + Scorecard + Task + Reflection are all packed into one <code>description</code> field as structured Markdown. Rendered with react-markdown on /today.</p>
+<ul>
+<li>One LLM call generates all four parts in one shot. Simpler schema, faster ingestion, lower failure surface</li>
+<li>Trade-off: cannot edit Lesson independently of Task, cannot A/B test sections separately, RAG retrieval cannot target a specific section</li>
+</ul>
+<p>V2: promote to <code>lessonTitle</code>, <code>lessonContent</code>, <code>lessonResources</code>, <code>scorecard</code> as separate columns. Enables per-section editing and A/B testing. Requires 4 separate LLM calls per quest, which is 4× the failure surface — wait until fine-tuned model is reliable.</p>
+<h3>7. RAG = keyword full-text search, not vector embeddings</h3>
+<p>V1 uses Postgres <code>websearch_to_tsquery</code> over the <code>RagChunk</code> table. No embeddings.</p>
+<ul>
+<li>Keyword retrieval works well for well-known framework names — RICE, AARRR, JTBD, NSM. The student or LLM query terms match the chunk vocabulary</li>
+<li>Cheap, deterministic, no third-party embedding API dependency</li>
+</ul>
+<p>V2: add <code>pgvector</code> extension + embeddings (BGE-base-en or text-embedding-3-small). Hybrid retrieval — lexical FTS + cosine similarity, reranked. Vector wins start appearing around 200+ chunks; current corpus is 29.</p>
+<h3>8. Quest selection = streak-broken FIFO, not adaptive</h3>
+<p>V1 picks the first AVAILABLE quest in <code>orderInMilestone</code>, with a streak-break rule (no 3 same-difficulty quests in a row). It does not read student calendar, exam dates, or recent submission quality.</p>
+<ul>
+<li>Deterministic, fast, debuggable</li>
+<li>Honest with the student — same order for everyone in the same milestone, with predictable variance</li>
+</ul>
+<p>V2: variance ratio (50/25/15/10 from FRD) enforced by a planner that reads:</p>
+<ul>
+<li>recent submission scores (if a student bombed yesterday's, drop tomorrow's difficulty)</li>
+<li>time-of-day (heavier work scheduled for student's productive hours)</li>
+<li>exam calendar (skip during exam weeks, auto-shift the timeline)</li>
+<li>recovery-from-failure signals (counsellor referral instead of more quests if signal is bad)</li>
+</ul>
+<p>Why deferred: needs submission grading + calendar integration to have anything real to optimise against.</p>
+<h3>9. Submission = reflection text + self-difficulty, no file upload</h3>
+<p>V1 quest submission captures the student's reflection text and self-rated difficulty (EASY / JUST_RIGHT / HARD). File-upload UI is a styled placeholder.</p>
+<ul>
+<li>Closes the SkillEvent → recompute loop with the data we actually need to score the event</li>
+<li>Self-difficulty is the calibrator — student says "easy" → confidence high, "hard" → confidence low</li>
+</ul>
+<p>V2: UploadThing integration (already a dependency in the codebase). Grading LLM reads the submission artefact (PRD doc / notebook / Loom / Figma file) and emits a structured rating against the quest's scorecard. Closes the loop end-to-end.</p>
+<p>Why deferred: grading needs a rubric per quest, which scales after fine-tune lands consistent quest structure.</p>
+<hr />
+<h2>AI Evals</h2>
+<p>How we know the system is actually working. Each AI component has its own eval pipeline — golden set + automated check + human spot check + production monitoring. Numbers gate model version promotion. No AI feature ships at network scale without passing these.</p>
+<h3>1. Skill Rater Eval</h3>
+<p>What it tests: the LLM correctly rates a student's questionnaire answers + portfolio against the role's expected skills, with calibrated confidence.</p>
+<ul>
+<li><strong>Golden set:</strong> 200 hand-labelled examples. Each = (questionnaire answers + portfolio snapshot + target role) → expected rating per skill with confidence. Built by reviewers reading actual onboarding answers + scoring against role taxonomies</li>
+<li><strong>Automated checks:</strong></li>
+<li><strong>Accuracy:</strong> rater output within ±0.15 of golden-set rating, per skill. Target ≥ 85%</li>
+<li><strong>Confidence calibration:</strong> Brier score against golden-set confidence. Target ≤ 0.15</li>
+<li><strong>Hallucination rate:</strong> rater claims evidence that does not exist in the inputs. Target &lt; 1%. Automated via "is this evidence string present in source text" check</li>
+<li><strong>Coverage:</strong> every skill in <code>role.expectedSkills</code> rated. Target 100% — defensive fallback fills missing skills with NONE/0 already</li>
+<li><strong>Human spot check:</strong> 5 random ratings per cohort per week reviewed by a senior PM. Disagreement &gt;15% → flag for golden-set expansion</li>
+<li><strong>Production monitoring:</strong> confidence-band distribution per cohort. KS-test against previous cohort. Drift &gt; 0.1 → alert + version freeze</li>
+<li><strong>Acceptance gate:</strong> model version cannot promote to production unless accuracy ≥85% AND hallucination &lt;1% AND calibration ≤ 0.15</li>
+</ul>
+<h3>2. Quest Generation Eval</h3>
+<p>What it tests: the LLM produces quests in Project-Ashwini's 4-component shape (Lesson + Scorecard + Task + Reflection), anchored on real Indian products, no hypotheticals, no internal-data hallucinations.</p>
+<ul>
+<li><strong>Golden set:</strong> 50 reference quests across PM / Data Analyst / SWE branches, each manually graded across 6 dimensions</li>
+<li><strong>Automated checks (LLM-as-judge + structural):</strong></li>
+<li><strong>Structural completeness:</strong> all 4 sections present (<code># Lesson</code>, <code># Scorecard</code>, <code># Task</code>, <code># Reflection</code>). Target 100%</li>
+<li><strong>No-hypothetical compliance:</strong> keywords blocked ("hypothetical", "imaginary", "made-up", "pretend"). Target 0 violations</li>
+<li><strong>Real-Indian-product anchoring:</strong> at least 1 named real product per quest from approved list (Swiggy, Zepto, Cred, Razorpay, Paytm, etc.). Target 100%</li>
+<li><strong>Forbidden internal-data check:</strong> no claims of internal data the student cannot access ("Cred's cashback redemption rate", "Zepto's order log"). Automated via pattern match. Target 0 violations</li>
+<li><strong>Public-input verification:</strong> every "input" in the JSON must be a real public source (Kaggle, RBI, Play Store reviews, YouTube). Target 100%</li>
+<li><strong>LLM-as-judge scoring:</strong> GPT-4o-mini rates each generated quest against the 50-quest golden set on lesson-quality + scorecard-clarity + task-doability. Target ≥ 4/5 average</li>
+<li><strong>HITL gate:</strong> every quest passes a human reviewer before publish. Reviewer rejects → reason coded into a categorical tag → fed into next prompt iteration</li>
+<li><strong>Inter-reviewer agreement:</strong> 10% of reviewed quests are double-reviewed. Agreement target ≥ 90%. Below → reviewer training + rubric tightening</li>
+<li><strong>HITL throughput:</strong> SLA ≤ 48 hr from generation to decision. Breach → new generation auto-pauses; alert fires</li>
+<li><strong>Acceptance gate:</strong> model version cannot promote unless structural completeness 100% AND hypothetical-violation rate 0% AND LLM-judge score ≥4/5 on golden set AND reviewer agreement ≥ 90%</li>
+</ul>
+<h3>3. Score Engine Eval</h3>
+<p>What it tests: the deterministic Score formula produces ratings that correlate with real placement outcomes and do not show demographic skew.</p>
+<ul>
+<li><strong>Inputs:</strong> historical SkillRatings + verified outcomes (Score from formula vs actual placement / no-placement / salary). One cohort minimum needed to bootstrap; until then evaluation is structural only</li>
+<li><strong>Predictive validity check:</strong> Pearson correlation between Score (at placement-season start) and verified placement outcome (binary placed/not, plus salary). Target ≥ 0.6 across cohort</li>
+<li><strong>Calibration check:</strong> for students with Score X, what % actually got placed? Plot calibration curve. Expected diagonal alignment. Brier score on the placement-prediction loss. Target ≤ 0.2</li>
+<li><strong>Demographic skew audit:</strong> Score distribution segmented by college tier, gender, first-generation-grad flag, rural origin, branch. Statistical test (Mann-Whitney U) per pair. Significant skew → formula investigated, not students</li>
+<li><strong>False-negative tracking:</strong> students with Score &lt; 40 who got placed via external referral / other channel. % of total placements. Target &lt; 10%. Higher → formula under-rates real talent → re-weight</li>
+<li><strong>Confidence band correctness:</strong> for ratings shown as Score X ± band, the actual outcome should fall inside the band ≥ 80% of the time. Empirical check on outcomes data</li>
+<li><strong>Drift:</strong> cohort-over-cohort Score distribution shift via KS-test. Detection within 14 days of outcome landing. Threshold breach → formula version frozen pending retrain</li>
+<li><strong>Acceptance gate:</strong> formula version cannot promote unless predictive correlation ≥ 0.6 AND no significant demographic skew AND false-negative rate &lt; 10%</li>
+</ul>
+<h3>4. RAG Retrieval Eval</h3>
+<p>What it tests: when quest gen calls RAG for grounding, the retrieved chunks are relevant to the query.</p>
+<ul>
+<li><strong>Golden set:</strong> 30 query → expected-chunk-set mappings, hand-labelled. ("RICE prioritization for PM Sem 6 Foundation milestone" → expected chunks: RICE chunk + Approved-RICE-quest chunk + PM rubric chunk)</li>
+<li><strong>Automated checks:</strong></li>
+<li><strong>Recall@5:</strong> does the top-5 retrieved set include the expected chunks? Target ≥ 90% for the golden set</li>
+<li><strong>Precision@5:</strong> of the top-5 retrieved, how many are relevant (by reviewer label)? Target ≥ 70%</li>
+<li><strong>MRR (Mean Reciprocal Rank):</strong> position of the first relevant chunk. Target ≥ 0.7</li>
+<li><strong>Production sampling:</strong> 5% of live retrieval calls logged with query + top chunks → weekly batch-reviewed for relevance</li>
+<li><strong>Acceptance gate:</strong> before adding new chunks to the corpus, re-run the eval. Recall must not drop &gt; 5pp; precision must not drop &gt; 10pp</li>
+</ul>
+<h3>5. Outcome Capture Eval</h3>
+<p>What it tests: the 2-of-3 verification gate correctly identifies verified vs disputed outcomes.</p>
+<ul>
+<li><strong>Golden set:</strong> 50 historical outcomes manually verified end-to-end. Source-by-source agreement labelled</li>
+<li><strong>Automated checks:</strong></li>
+<li><strong>Match accuracy:</strong> ATS webhook + student self-report + coordinator submission correctly identified as same outcome. Target ≥ 99%</li>
+<li><strong>Conflict detection:</strong> disputed outcomes routed to manual review queue, not silently dropped. Target 100%</li>
+<li><strong>Source-attribution audit:</strong> each verified outcome has ≥ 2 source IDs recorded. Target 100%</li>
+<li><strong>Production monitoring:</strong></li>
+<li>1-source-only rate. Acceptable up to 30% (tentative state); higher = pipeline issue</li>
+<li>Quarantine queue depth. Resolution SLA ≤ 5 business days</li>
+<li><strong>Acceptance gate:</strong> any pipeline change requires regression on golden set + zero false-verifications in adversarial test (mismatched source pair must NOT register as verified)</li>
+</ul>
+<h3>6. Drift + Data Quality Monitoring (Cross-cutting)</h3>
+<p>What it tests: production pipelines continue producing the distribution they were calibrated against.</p>
+<ul>
+<li><strong>KS-test on every pipeline:</strong></li>
+<li>Engagement: distribution of quest-completion latency, skip rate, session length</li>
+<li>Academic: course-pass rate, attendance pattern</li>
+<li>Happiness: NPS distribution, sentiment shift</li>
+<li>Employability: Score distribution, role-fit distribution</li>
+<li><strong>Threshold:</strong> statistic &gt; 0.15 vs cohort baseline → alert + runbook link</li>
+<li><strong>Hallucination spike alert:</strong> if LLM-as-judge hallucination rate &gt; 2% in any 24-hr window → freeze model version, run regression</li>
+<li><strong>Calibration breach alert:</strong> if Score predicted-vs-actual diverges &gt; 0.1 in latest 100 outcomes → formula investigation</li>
+<li><strong>Fraud signals:</strong> reward redemption pattern anomaly (single student → 5 milestone hits in 1 hour → flag), peer-verification clustering (same 3 students always cross-verify each other → flag)</li>
+<li><strong>Acceptance gate:</strong> before any production deploy, drift dashboard must be green for last 7 days</li>
+</ul>
+<h3>7. Launch Phasing</h3>
+<p>No AI feature ships to all 20,000 students on Day 1. Five phases, each gated on the previous.</p>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Scope</th>
+<th>Duration</th>
+<th>Gate to next phase</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>0. Dev</strong></td>
+<td>Synthetic + golden-set runs only. Internal-only access</td>
+<td>Until eval acceptance gates met</td>
+<td>All eval thresholds passed in §1–§5 above</td>
+</tr>
+<tr>
+<td><strong>1. Internal shadow</strong></td>
+<td>New version runs in shadow alongside production. Old version's output ships; new version's logged</td>
+<td>7–14 days</td>
+<td>Shadow comparison within tolerance + zero hallucination spikes</td>
+</tr>
+<tr>
+<td><strong>2. Pilot cohort</strong></td>
+<td>One college, ~50 students. Real onboarding, heavy monitoring. HITL doubles its sampling</td>
+<td>14 days</td>
+<td>Zero rollback triggers fire + reviewer agreement ≥90% sustained</td>
+</tr>
+<tr>
+<td><strong>3. Single-campus rollout</strong></td>
+<td>One full partner campus (~400 students). Full production monitoring active</td>
+<td>30 days</td>
+<td>No drift breach + predictive correlation holds + HITL queue stays under SLA</td>
+</tr>
+<tr>
+<td><strong>4. Network</strong></td>
+<td>All 50+ partner colleges. Drift monitoring on. Reviewer rotation active</td>
+<td>Ongoing</td>
+<td>Per-cohort eval continues; new versions re-enter Phase 1</td>
+</tr>
+</tbody>
+</table>
+<p>Skill Rater, Quest Gen, RAG corpus updates, and Score Engine formula changes all follow this. A model version cannot skip phases.</p>
+<h3>8. Shadow Mode (per AI component)</h3>
+<p>Shadow mode = new version runs alongside current production, both produce outputs, only the current version's output is surfaced to users. The new version's output is logged for comparison.</p>
+<ul>
+<li><strong>Skill Rater shadow:</strong> new model rates the same student. Compare ratings + confidence. Promote if new version is within 0.1 of old's rating on a 200-student holdout AND beats the old on the golden set by ≥5%</li>
+<li><strong>Quest Gen shadow:</strong> new prompt/model generates quests for the same milestone. Old's quests ship to students via HITL. New's quests routed to a separate reviewer pool. Promote if new version's HITL approval rate is ≥5pp better AND structural-compliance is ≥95% AND no-hypothetical rate is 100%</li>
+<li><strong>Score Engine shadow:</strong> new formula computes Score in parallel. Old formula's Score shown to student / recruiter. New formula's Score logged. Promote only after 1 cohort of outcome data — new formula must show ≥0.05 correlation improvement AND zero demographic skew vs old</li>
+<li><strong>RAG retrieval shadow:</strong> new corpus / new retrieval logic returns chunks alongside the production query. Compare top-5 overlap, recall@5 on golden set. Promote if recall improves AND precision does not drop &gt; 10pp</li>
+</ul>
+<p>Every shadow run logs a <code>shadow_comparison_id</code> so the same student's outputs across old/new are matchable.</p>
+<h3>9. Push-to-Production Criteria</h3>
+<p>Checklist that has to be clean before any AI feature promotes to the next phase.</p>
+<ul>
+<li>All numerical eval acceptance gates met (§1–§5)</li>
+<li>Shadow mode comparison met for ≥7 days</li>
+<li>HITL queue is empty or within SLA for ≥48 hours</li>
+<li>No active drift alerts on any pipeline</li>
+<li>Rollback runbook documented and tested (dry-run within last 30 days)</li>
+<li>Demographic skew audit run on last 100 outputs — no significant skew (p &lt; 0.01) in any protected subgroup</li>
+<li>Reviewer team trained on the new behaviour (1-page changelog circulated; agreement ≥ 90% on 20-quest re-rate post-training)</li>
+<li>Engineering team signed off on observability — every new code path emits the events the eval dashboard needs</li>
+</ul>
+<p>A push without all checks green requires a written exception from ML Lead + DPO, logged in the audit trail.</p>
+<h3>10. Rollback Triggers</h3>
+<p>Automated rollback flips production to the previous version within seconds. Manual rollback is human-decided within 1 hour.</p>
+<p><strong>Automated triggers (instant flip):</strong></p>
+<ul>
+<li>Hallucination rate &gt; 2% in any rolling 24-hour window</li>
+<li>KS-test drift statistic &gt; 0.15 vs baseline on any pipeline</li>
+<li>HITL rejection rate &gt; 30% over the last 100 reviewed items</li>
+<li>Demographic skew alert: p &lt; 0.01 in any protected subgroup over the last 500 outputs</li>
+<li>Student-contest rate on ratings &gt; 5% over the last 24 hours</li>
+<li>HTTP error rate to OpenRouter &gt; 10% over 5 minutes — fallback model auto-activates; primary model marked for review</li>
+</ul>
+<p><strong>Manual rollback triggers (within 1 hour):</strong></p>
+<ul>
+<li>3+ student complaints citing the same model output failure mode</li>
+<li>Senior reviewer flags the model version as systemically wrong on a structural dimension</li>
+<li>Recruiter-reported false-positive on a credential (Score said high, candidate clearly weak in interview)</li>
+<li>Predictive correlation drops below 0.5 on the latest 100 outcome events</li>
+<li>Legal / DPO flags formula bias finding</li>
+</ul>
+<p>Every rollback fires an incident ticket with:</p>
+<ul>
+<li>Trigger that fired</li>
+<li>Affected user count</li>
+<li>Auto-collected last 100 outputs of the failing version</li>
+<li>Recommended next step (retrain queue / freeze + investigate / corpus update / prompt revision)</li>
+</ul>
+<p>Each rollback feeds the next version's eval. The version that rolled back cannot promote again without addressing the trigger that fired it.</p>
+<hr />
+<h2>Success Metrics</h2>
+<h3>North Star</h3>
+<p><strong>Year 1 — Verified credentials created per cohort.</strong> Directly measurable. Tracks whether the core loop is completing — student finishes Foundation, Smart Portfolio populates, Score computes, credential URL issues. Leading indicator of placement outcomes.</p>
+<p><strong>Year 2+ — Verified placements per quarter via Sunstone credentials.</strong> Not measurable in Year 1 — naming it now would be aspirational, not operational. Promotes to North Star once the recruiter side has signal and ≥2–3 placements have been hired via the credential.</p>
+<h3>Supporting Metrics</h3>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Metric</th>
+<th>Signal</th>
+<th>Healthy threshold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Acquisition</strong></td>
+<td>New student onboardings per cohort</td>
+<td>Is rollout landing at the campus?</td>
+<td>≥80% of enrolled cohort</td>
+</tr>
+<tr>
+<td><strong>Activation</strong></td>
+<td>Onboarding completed within 24 hrs of sign-up</td>
+<td>Is the first 60 seconds working?</td>
+<td>≥70%</td>
+</tr>
+<tr>
+<td><strong>Engagement</strong></td>
+<td>7-day quest completion rate</td>
+<td>Is the grind sticking?</td>
+<td>≥40% (below = quest design broken)</td>
+</tr>
+<tr>
+<td><strong>Engagement</strong></td>
+<td>Daily Pulse opens (Sem 7 cohort)</td>
+<td>Is Placement-Year Mode landing?</td>
+<td>≥60% daily active</td>
+</tr>
+<tr>
+<td><strong>Quality</strong></td>
+<td>HITL approval rate on generated quests</td>
+<td>Is quest gen producing usable content?</td>
+<td>≥85%</td>
+</tr>
+<tr>
+<td><strong>Quality</strong></td>
+<td>Peer verification participation rate</td>
+<td>Are students validating each other?</td>
+<td>≥30% of portfolio items peer-verified</td>
+</tr>
+<tr>
+<td><strong>Score</strong></td>
+<td>Average Score lift per quarter per active student</td>
+<td>Is the system actually moving readiness?</td>
+<td>+8–12 points/quarter</td>
+</tr>
+<tr>
+<td><strong>Score</strong></td>
+<td>Predictive correlation with verified outcomes</td>
+<td>Is the Score honest?</td>
+<td>≥0.6 (gates formula version promotion)</td>
+</tr>
+<tr>
+<td><strong>Recruiter</strong></td>
+<td>Credential URL views per cohort</td>
+<td>Are recruiters actually opening it?</td>
+<td>Day-1 metric — set after first cohort</td>
+</tr>
+<tr>
+<td><strong>Recruiter</strong></td>
+<td>ATS enrichment match accuracy</td>
+<td>Are credentials landing in the right candidate record?</td>
+<td>≥99% (zero false-match tolerance)</td>
+</tr>
+<tr>
+<td><strong>Outcome</strong></td>
+<td>Verified placements per cohort</td>
+<td>The whole point</td>
+<td>Cohort-over-cohort lift ≥5pp</td>
+</tr>
+<tr>
+<td><strong>Outcome</strong></td>
+<td>Salary at placement vs cohort baseline</td>
+<td>The compounding lever</td>
+<td>+15–20% lift</td>
+</tr>
+<tr>
+<td><strong>Operations</strong></td>
+<td>At-risk-to-counsellor referral lag</td>
+<td>Is the coordinator workflow tight?</td>
+<td>&lt;48 hrs</td>
+</tr>
+<tr>
+<td><strong>Operations</strong></td>
+<td>HITL queue depth</td>
+<td>Is content generation pacing reviewer capacity?</td>
+<td>&lt;48 hr SLA, never breached</td>
+</tr>
+<tr>
+<td><strong>Operations</strong></td>
+<td>Coordinator Excel-time saved per week</td>
+<td>Is the internal product replacing real work?</td>
+<td>≥20 hours/coordinator/week (the 60% target)</td>
+</tr>
+<tr>
+<td><strong>Business</strong></td>
+<td>Outbound recruiter-acquisition cost per partner</td>
+<td>Is the credential pulling recruiters inbound?</td>
+<td>Year-2 metric; track from Year-1 baseline</td>
+</tr>
+<tr>
+<td><strong>Business</strong></td>
+<td>New partner college adoption rate</td>
+<td>Is per-campus aggregate becoming a sales lever?</td>
+<td>≥2 new partners signed per quarter from cohort case studies</td>
+</tr>
+</tbody>
+</table>
+<h3>Watch above all else</h3>
+<p>In the first cohort, <strong>onboarding completion + 7-day quest completion</strong>. The Score, the portfolio, the credential — none of it exists if students don't start and don't return. If those two break, everything downstream collapses.</p>
+<p>In the second cohort onwards, <strong>predictive correlation between Score and verified outcomes</strong>. If the Score doesn't correlate with who actually gets placed, the recruiter trust thesis breaks and the credential becomes a vanity badge. That's the existential metric.</p>
+<p>In every cohort, <strong>HITL queue health</strong>. Once HITL backs up, content generation auto-pauses. Once that pauses, students run out of quests. Once that happens, completion crashes. The queue is the load-bearing wall.</p>
+<hr />
+<h2>Appendix</h2>
+<h3>Glossary</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Employment Readiness Score</strong></td>
+<td>A 0–100 per-job-role number for each student. Computed as <code>Σ (rating × confidence × role-weight)</code> across the role's expected skills. Dynamic — updates on every quest, peer verification, external import, and interview-stage outcome</td>
+</tr>
+<tr>
+<td><strong>Pulse</strong></td>
+<td>The student's single-screen daily view. Shows one task, recent progress, peer benchmark, Score trend. Cadence is opt-in in Y1–2, weekly in Y3, daily in Y4</td>
+</tr>
+<tr>
+<td><strong>Smart Portfolio</strong></td>
+<td>Auto-aggregated evidence layer per student. Every quest output, peer rating, external import, certificate lands here — role-tagged, time-stamped, peer-verifiable</td>
+</tr>
+<tr>
+<td><strong>Verified Credential</strong></td>
+<td>A signed public URL per student per job role. Recruiter clicks, verifies in one tap, sees Score with confidence band + 3–5 evidence highlights + tailored resume link. Anti-tamper via Ed25519 signature</td>
+</tr>
+<tr>
+<td><strong>Quest tree</strong></td>
+<td>The full sequence of quests a student walks. Per-college, per-role, per-skill-level — built from the college's actual recruiter history</td>
+</tr>
+<tr>
+<td><strong>Main quest vs Side quest</strong></td>
+<td>Main = roles the college actually recruits for. Side = aspirational roles the college doesn't recruit for, opened with a brutal-honesty modal ("PM is great. Your college doesn't get PM recruiters. You're walking this alone.")</td>
+</tr>
+<tr>
+<td><strong>Variance logic</strong></td>
+<td>The mix of hard / easy / free days in the quest stream. Roughly 50% medium, 25% hard, 15% easy, 10% free. Designed against burnout, not against attendance</td>
+</tr>
+<tr>
+<td><strong>Skill rating (rating + confidence + level)</strong></td>
+<td>Per-student per-skill ML output. Rating 0–1, confidence 0–1, level enum (NONE / EXPOSURE / APPLIED / SHIPPED). Computed by the LLM Skill Rater; recomputed by formula on every SkillEvent</td>
+</tr>
+<tr>
+<td><strong>HITL (Human-In-The-Loop)</strong></td>
+<td>Every AI-generated quest passes mandatory human review before students see it. SLA &lt;48 hrs; if the queue backs up, new generation auto-pauses</td>
+</tr>
+<tr>
+<td><strong>RAG (Retrieval-Augmented Generation)</strong></td>
+<td>Quest gen retrieves relevant chunks from a corpus (frameworks, rubrics, approved-quest exemplars) and injects them into the LLM prompt for grounding. V1 uses Postgres FTS; V2 adds pgvector</td>
+</tr>
+<tr>
+<td><strong>Pipeline</strong></td>
+<td>One of four data streams Sunstone consolidates: Engagement (real-time quest activity), Academic (LMS daily batch), Happiness (NPS + sentiment), Employability (Score + verified outcomes)</td>
+</tr>
+<tr>
+<td><strong>2-of-3 outcome verification</strong></td>
+<td>A placement outcome counts as verified only when at least 2 of 3 sources agree — coordinator submission + student self-report + ATS webhook. Single-source = tentative; conflict = quarantined</td>
+</tr>
+<tr>
+<td><strong>Drift detection</strong></td>
+<td>KS-test on every pipeline against cohort baseline. Threshold &gt;0.15 → alert + version freeze. Catches the system going wrong before it shows up in outcomes</td>
+</tr>
+<tr>
+<td><strong>Shadow mode</strong></td>
+<td>A new model / formula version runs alongside production; both produce outputs, only the production version is surfaced. Used to compare new vs old before promoting</td>
+</tr>
+<tr>
+<td><strong>Cold start</strong></td>
+<td>A student joining in Sem 7 with no Sunstone footprint. Handled via bulk external import (GitHub / LeetCode / LORs), diagnostic quests, and Placement-Year Mode</td>
+</tr>
+<tr>
+<td><strong>Score formula version</strong></td>
+<td>The Score formula is versioned (currently v2). Every Score change has the formula version attached. Promotion to a new version requires shadow mode + predictive-validity gates</td>
+</tr>
+</tbody>
+</table>
+<h3>Feature ID Reference</h3>
+<p>Codes from the Idea doc + Student / Sunstone / Recruiter PRDs.</p>
+<p><strong>Student side</strong></p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Feature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>S1</strong></td>
+<td>College Recruitment Data Ingestion</td>
+</tr>
+<tr>
+<td><strong>S2</strong></td>
+<td>Branch Tree Builder (per-college quest tree from recruiter history)</td>
+</tr>
+<tr>
+<td><strong>Q1</strong></td>
+<td>Foundation Quest Track (Excel, SQL, Power BI, AI tools)</td>
+</tr>
+<tr>
+<td><strong>Q2</strong></td>
+<td>Branched Quests (role-specific tracks)</td>
+</tr>
+<tr>
+<td><strong>Q3</strong></td>
+<td>Main / Side Quest Engine</td>
+</tr>
+<tr>
+<td><strong>Q4</strong></td>
+<td>Skill Transferability (switching tracks doesn't reset progress)</td>
+</tr>
+<tr>
+<td><strong>Q5</strong></td>
+<td>Quest Variance Logic (hard / easy / free / bad days mix)</td>
+</tr>
+<tr>
+<td><strong>Q6</strong></td>
+<td>Real Rewards (cash-equivalent vouchers at milestones)</td>
+</tr>
+<tr>
+<td><strong>D1</strong></td>
+<td>Story Library (alumni journeys per branch)</td>
+</tr>
+<tr>
+<td><strong>D2</strong></td>
+<td>Calibrating Question Bank (branch-fork fit-signal questions)</td>
+</tr>
+<tr>
+<td><strong>D3</strong></td>
+<td>Alignment Output Engine ("you fit X%, gap Y, alternatives Z%")</td>
+</tr>
+<tr>
+<td><strong>P1</strong></td>
+<td>Pulse (single-screen daily view)</td>
+</tr>
+<tr>
+<td><strong>P2</strong></td>
+<td>Conversational Career Coach (RAG over student's own data)</td>
+</tr>
+<tr>
+<td><strong>P3</strong></td>
+<td>Employment Readiness Score</td>
+</tr>
+<tr>
+<td><strong>M1</strong></td>
+<td>Smart Portfolio</td>
+</tr>
+<tr>
+<td><strong>M2</strong></td>
+<td>Dynamic Resume Builder (per-role PDF + ATS text)</td>
+</tr>
+<tr>
+<td><strong>M3</strong></td>
+<td>Real-Time Recruiter Tailor (7–14 days before recruiter visit)</td>
+</tr>
+<tr>
+<td><strong>M4</strong></td>
+<td>Continuous Job Matching (experiential → paid intern → full-time)</td>
+</tr>
+<tr>
+<td><strong>M5</strong></td>
+<td>Recruiter Relationship Manager (Day 5/10/14 ghost-close)</td>
+</tr>
+<tr>
+<td><strong>SU1</strong></td>
+<td>Counsellor Connect Nudge (auto-trigger on disengagement)</td>
+</tr>
+<tr>
+<td><strong>SU2</strong></td>
+<td>Placement-Year Mode (Sem 7 daily Pulse + mocks)</td>
+</tr>
+<tr>
+<td><strong>SU3</strong></td>
+<td>Public Student Profile (consent-gated credential URL)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Sunstone side</strong></p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Feature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>F1</strong></td>
+<td>Engagement Pipeline (real-time quest activity stream)</td>
+</tr>
+<tr>
+<td><strong>F2</strong></td>
+<td>Academic Performance Pipeline (LMS daily batch)</td>
+</tr>
+<tr>
+<td><strong>F3</strong></td>
+<td>Happiness Index Pipeline (NPS + sentiment + counsellor ratings)</td>
+</tr>
+<tr>
+<td><strong>F4</strong></td>
+<td>Employability Pipeline (Score + verified outcomes)</td>
+</tr>
+<tr>
+<td><strong>F5</strong></td>
+<td>Quest Generation Model + HITL Review Workflow</td>
+</tr>
+<tr>
+<td><strong>F6</strong></td>
+<td>Unified Operating Console (Coordinator + Multi-Campus views)</td>
+</tr>
+<tr>
+<td><strong>F7</strong></td>
+<td>Outcome Recording Workflow (2-of-3 multi-source verification)</td>
+</tr>
+<tr>
+<td><strong>F8</strong></td>
+<td>Drift + Data Quality Monitoring</td>
+</tr>
+<tr>
+<td><strong>F9</strong></td>
+<td>DPDP + Audit View (PII access log, formula history, right-to-erasure)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Recruiter side</strong></p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Feature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>R1</strong></td>
+<td>Sunstone Verified Credential (signed public URL per student per job)</td>
+</tr>
+<tr>
+<td><strong>R2</strong></td>
+<td>Recruiter Lookup Tool (optional, no-signup verification)</td>
+</tr>
+<tr>
+<td><strong>R3</strong></td>
+<td>ATS Enrichment Layer (Workday, Greenhouse, Naukri, Lever, Zoho)</td>
+</tr>
+<tr>
+<td><strong>R4</strong></td>
+<td>Outcome Capture (ATS webhook + student self-report + coordinator)</td>
+</tr>
+</tbody>
+</table>
+<h3>References &amp; Documents</h3>
+<p>Internal docs (in <code>/Users/ashwinimishra/sunstone/</code>):</p>
+<ul>
+<li><strong>Idea.md</strong> — founding narrative, four-layer solution, flywheel</li>
+<li><strong>BRD.md</strong> — business requirements, PAP revenue math</li>
+<li><strong>Requirements.md</strong> — scope, build assumptions, deferred decisions</li>
+<li><strong>FRD.md</strong> — functional spec, feature-by-feature</li>
+<li><strong>PRD/Student.md</strong> — student-side product (S, Q, D, P, M, SU codes)</li>
+<li><strong>PRD/Sunstone.md</strong> — internal operating layer (F codes)</li>
+<li><strong>PRD/Recruiter.md</strong> — credential bureau layer (R codes)</li>
+<li><strong>Architecture.md</strong> — system architecture, AI/ML services, data flow</li>
+<li><strong>Plan.md</strong> — build plan, MoSCoW prioritisation, milestones</li>
+</ul>
+<p>External:</p>
+<ul>
+<li><strong>Working app prototype</strong> — <code>localhost:3000</code> Next.js 15 + Supabase + Prisma + OpenRouter</li>
+<li><strong>User Journey flowchart</strong> — <a href="https://miro.com/app/board/uXjVHT1aqsA=">Miro board</a></li>
+<li><strong>Wireframes</strong> — Stitch project "Sunstone Student — Employment Readiness" (33 screens)</li>
+</ul>
+<p>Sources cited in TAM section:</p>
+<ul>
+<li><a href="https://aishe.gov.in/aishe-final-report/">AISHE 2021–22 Final Report</a></li>
+<li><a href="https://www.aicte-india.org/bureaus/approval/approal-process-2024-25">AICTE Approval Process 2024–25</a></li>
+<li><a href="https://www.statista.com/statistics/1278197/india-edtech-industry-value/">India EdTech Market Outlook 2030 (Statista)</a></li>
+<li><a href="https://sunstone.in/">Sunstone Pay-After-Placement</a></li>
+</ul>
+</body>
+</html>
