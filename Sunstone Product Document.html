@@ -170,43 +170,48 @@ Date: 14 May 2026</p>
 </tr>
 <tr>
 <td>4</td>
-<td>User Journey (flowchart)</td>
+<td>How the Score Works — worked example</td>
 <td>3</td>
 </tr>
 <tr>
 <td>5</td>
-<td>Design Tradeoffs</td>
-<td>5</td>
+<td>User Journey (flowchart)</td>
+<td>4</td>
 </tr>
 <tr>
 <td>6</td>
-<td>Market Sizing, Beachhead &amp; Projected Impact</td>
-<td>5</td>
+<td>Design Tradeoffs</td>
+<td>6</td>
 </tr>
 <tr>
 <td>7</td>
-<td>Features — what we built</td>
+<td>Market Sizing, Beachhead &amp; Projected Impact</td>
 <td>6</td>
 </tr>
 <tr>
 <td>8</td>
-<td>Tradeoffs</td>
-<td>6</td>
-</tr>
-<tr>
-<td>9</td>
-<td>AI Evals</td>
+<td>Features — what we built</td>
 <td>7</td>
 </tr>
 <tr>
+<td>9</td>
+<td>Tradeoffs</td>
+<td>8</td>
+</tr>
+<tr>
 <td>10</td>
-<td>Success Metrics</td>
+<td>AI Evals</td>
 <td>8</td>
 </tr>
 <tr>
 <td>11</td>
+<td>Success Metrics</td>
+<td>10</td>
+</tr>
+<tr>
+<td>12</td>
 <td>Appendix — Glossary</td>
-<td>9</td>
+<td>11</td>
 </tr>
 </tbody>
 </table>
@@ -251,11 +256,12 @@ Date: 14 May 2026</p>
 </ul>
 <p>No other roadmap item pulls all four together.</p>
 <h2>Problem</h2>
+<p><strong>Why now.</strong> 83% of companies now screen resumes with AI before any human reads them (<a href="https://blog.theinterviewguys.com/how-many-companies-are-using-ai-to-review-resumes/">2024 survey, 948 business leaders</a>). 88% of employers admit their ATS rejects qualified candidates on first pass. Free Claude/ChatGPT means every student produces the same generic output. The first PAP cohort under this new bar graduates in 2026.</p>
 <p>Three sides have moved away from each other. Colleges measure CGPA + attendance. Recruiters stopped trusting those signals two years ago. Students stopped engaging long before that — attention span on passive content is under 8 seconds and ChatGPT is open on the other tab.</p>
 <ul>
 <li>CGPA, course completion, attendance — none capture what recruiters now want: shipped projects, peer feedback, growth across four years</li>
 <li>AI made it worse — screens resumes before humans, gives every student the same generic output, killed the entry-level generalist jobs Tier 2/3 cohorts defaulted into</li>
-<li>Cross-stream ambition is normal — ECE wants PM, BBA wants Data Science, Mech wants SWE — and the college has no path, no peer reference, no curriculum for it</li>
+<li>Cross-stream ambition is now mainstream — ECE→Data Science is "rational and realizable" in 6–12 months per industry guides; ECE wants PM, BBA wants Data Science, Mech wants SWE — and the college has no path, no peer reference, no curriculum for it</li>
 </ul>
 <p>Students look at IIT/BITS closing those roles, decide they can't compete, and silently disengage. The mass outcome: UPSC prep, more studies, or any job that pays. For Sunstone this is direct money loss — roughly ₹75–140 Cr a year sits in this gap.</p>
 <h2>Solution</h2>
@@ -292,7 +298,157 @@ Date: 14 May 2026</p>
 <li>Outcomes flow back through 3 channels — Score sharpens with every cohort</li>
 </ul>
 <h3>What all three get from one engine</h3>
-<p>Same engine builds the student path, gives Sunstone one place to run placements, outputs the credential recruiters trust. No separate tools, no duplicate data entry, no second-side onboarding. Data + colleges + money model in one company — no other Indian player has this combination.</p>
+<p>Same engine builds the student path, gives Sunstone one place to run placements, outputs the credential recruiters trust. No separate tools, no duplicate data entry, no second-side onboarding.</p>
+<h2>How the Score Works — worked example</h2>
+<p>Formula: <code>Score = Σ (rating × confidence × role_weight) × 100</code>. Same student, two roles → different Score.</p>
+<p><strong>Karan, BTech ECE, Sem 6, Greater Noida.</strong> SkillUp side project (15 user interviews, shipped solo), Qodex Product Manager internship (4 months). Two role lenses:</p>
+<table>
+<thead>
+<tr>
+<th>Skill (PM role)</th>
+<th>Weight</th>
+<th>Rating</th>
+<th>Confidence</th>
+<th>Contribution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>product-sense</td>
+<td>0.25</td>
+<td>0.85</td>
+<td>1.00</td>
+<td><strong>21.3</strong></td>
+</tr>
+<tr>
+<td>user-research</td>
+<td>0.15</td>
+<td>0.65</td>
+<td>1.00</td>
+<td><strong>9.8</strong></td>
+</tr>
+<tr>
+<td>prioritisation-frameworks</td>
+<td>0.15</td>
+<td>0.55</td>
+<td>0.96</td>
+<td><strong>7.9</strong></td>
+</tr>
+<tr>
+<td>metrics-design</td>
+<td>0.15</td>
+<td>0.45</td>
+<td>0.83</td>
+<td><strong>5.6</strong></td>
+</tr>
+<tr>
+<td>stakeholder-communication</td>
+<td>0.15</td>
+<td>0.30</td>
+<td>0.55</td>
+<td><strong>2.5</strong></td>
+</tr>
+<tr>
+<td>prd-writing</td>
+<td>0.10</td>
+<td>0.20</td>
+<td>0.41</td>
+<td><strong>0.8</strong></td>
+</tr>
+<tr>
+<td>data-analysis</td>
+<td>0.05</td>
+<td>0.40</td>
+<td>0.69</td>
+<td><strong>1.4</strong></td>
+</tr>
+<tr>
+<td><strong>Score for PM</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>≈ 49</strong></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Skill (SWE role)</th>
+<th>Weight</th>
+<th>Rating</th>
+<th>Confidence</th>
+<th>Contribution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>data-structures</td>
+<td>0.20</td>
+<td>0.10</td>
+<td>0.30</td>
+<td><strong>0.6</strong></td>
+</tr>
+<tr>
+<td>algorithms</td>
+<td>0.15</td>
+<td>0.10</td>
+<td>0.30</td>
+<td><strong>0.5</strong></td>
+</tr>
+<tr>
+<td>system-design</td>
+<td>0.15</td>
+<td>0.15</td>
+<td>0.40</td>
+<td><strong>0.9</strong></td>
+</tr>
+<tr>
+<td>language-fluency</td>
+<td>0.15</td>
+<td>0.20</td>
+<td>0.40</td>
+<td><strong>1.2</strong></td>
+</tr>
+<tr>
+<td>git</td>
+<td>0.10</td>
+<td>0.40</td>
+<td>0.60</td>
+<td><strong>2.4</strong></td>
+</tr>
+<tr>
+<td>testing-debugging</td>
+<td>0.10</td>
+<td>0.15</td>
+<td>0.30</td>
+<td><strong>0.5</strong></td>
+</tr>
+<tr>
+<td>api-design</td>
+<td>0.10</td>
+<td>0.10</td>
+<td>0.30</td>
+<td><strong>0.3</strong></td>
+</tr>
+<tr>
+<td>shipped-projects</td>
+<td>0.05</td>
+<td>0.60</td>
+<td>0.80</td>
+<td><strong>2.4</strong></td>
+</tr>
+<tr>
+<td><strong>Score for SWE</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>≈ 9</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Same evidence. 49 for PM, 9 for SWE. The Score is per-job because the role-weights are per-job. Karan is placeable as a PM; the system says he is not placeable as an SWE today — and tells him exactly which skills to move (high weight × low rating) if he wants to switch tracks.</p>
+<p><strong>What moves the Score.</strong> A peer-verified quest output on prd-writing pushes its rating to 0.50, confidence to 0.80 → contribution jumps from 0.8 to 4.0 → PM Score moves from ~49 to ~52. Five more such events get him past 70 — Sunstone's stated Sem-7 placement bar.</p>
 <h2>User Journey</h2>
 <p>End-to-end branching flow. Student journey from sign-up through onboarding, quests, portfolio, resume tailor, recruiter application — then the three swim lanes (recruiter / Sunstone / student) converge at Outcome Verification, which feeds the Score recalibration loop.</p>
 <div class="flowchart-wrap">
@@ -434,8 +590,8 @@ Date: 14 May 2026</p>
 <li>Engineering alone: 12.5 lakh B.Tech seats filled in 2024–25 across 4,000+ AICTE colleges — where Sunstone's quest model maps directly</li>
 <li>Tier 2/3 placement rate: 50–75% with ₹3–8 LPA packages, vs 85–95% and ₹8–25 LPA at Tier 1. The gap is exactly what the Score is built to close</li>
 <li>India EdTech market: ~$10 Bn today, ~$30 Bn by 2030. Career &amp; placement tech is the fastest-growing slice</li>
-<li>Sunstone today: 50+ partner colleges, ~20,000 students on PAP, 200+ recruiters empanelled. Data + distribution + money model in one company — no other Indian player has this combination</li>
-<li>Headroom: Sunstone is in ~50 of 4,000+ engineering colleges. 5–10% network expansion over 3–5 years makes this the default placement spine for Tier 2/3 India</li>
+<li>Sunstone today: 50+ partner colleges, ~20,000 students on PAP, 200+ recruiters empanelled. Data, distribution, and the PAP incentive sit in one company — uncommon combination among Indian edtech players</li>
+<li>Headroom: Sunstone is in ~50 of 4,000+ engineering colleges. Network expansion compounds the data flywheel — each new partner sharpens the Score for the existing ones</li>
 </ul>
 <h3>Beachhead</h3>
 <p><strong>Phase 1 — Tier 2/3 Sunstone students chasing cross-stream careers (now).</strong> ECE wanting PM, BBA wanting Data Science, Mech wanting SWE. Most demoralised by IIT/BITS comparison; cohort whose placement gap directly hits Sunstone's revenue. High word-of-mouth velocity once one cohort lands placements through the credential. Win here first.</p>
@@ -473,9 +629,17 @@ Date: 14 May 2026</p>
 </tr>
 </tbody>
 </table>
+<p><strong>The math, exposed.</strong></p>
+<blockquote>
+<p><strong>Baseline (today, conservative).</strong> 20,000 students. ~75% placed (Sunstone's stated 100% placement guarantee discounted for real-world variance, in line with <a href="https://collegesexplorer.blogspot.com/2025/01/placement-percentage-breakdown-for-tier.html">Tier-2 norms of 50–75%</a>). Average placement salary ≈ ₹4.5 LPA = ₹37.5K/month. Tuition = 10 × monthly salary = ₹3.75L per placed student. Baseline tuition pool ≈ 20,000 × 0.75 × ₹3.75L = <strong>₹562.5 Cr</strong>.</p>
+<p><strong>Lever 1 — Placement rate +5pp</strong> (75% → 80%, ~1,000 additional placed students). 1,000 × ₹3.75L = <strong>₹37.5 Cr</strong> at current salary. If those additional placements are at the cohort-average salary going forward, the 5pp uplift compounds via better Score → better recruiter → higher offers → ~₹75 Cr at the network's improving salary mix.</p>
+<p><strong>Lever 2 — Salary at placement +20%</strong> (₹4.5L → ₹5.4L; ₹37.5K → ₹45K/month). Tuition per student: ₹3.75L → ₹4.5L (+₹75K). At 15,000 already-placed students, 15,000 × ₹75K = <strong>₹112.5 Cr</strong>. Combined with the additional ~₹37.5 Cr from Lever 1 = <strong>~₹140 Cr</strong> total. 10× formula does the compounding.</p>
+<p><strong>Sensitivity.</strong> Baseline placement rate is the variable that swings the model most. At 60% baseline (not 75%), Lever 1 alone is worth ₹37 Cr; at 85%, it's worth ₹56 Cr. Salary-lift sensitivity is more linear. Order of magnitude is stable across these ranges — the doubling-vs-halving risk lives in placement-rate baseline, not the formula.</p>
+</blockquote>
 <p><strong>Sources:</strong> <a href="https://aishe.gov.in/aishe-final-report/">AISHE 2021–22</a> · <a href="https://www.aicte-india.org/bureaus/approval/approal-process-2024-25">AICTE 2024–25</a> · <a href="https://www.statista.com/statistics/1278197/india-edtech-industry-value/">Statista — India EdTech</a> · <a href="https://sunstone.in/">Sunstone PAP</a></p>
 <h2>Features — What We Built</h2>
 <p>End-to-end real for one user; honest about prototype vs aspiration.</p>
+<p><strong>MVP boundary — what ships first.</strong> Four engineers, eight weeks. Cohort 1 only needs: onboarding + LLM skill rater + Score engine + Foundation quest track + Smart Portfolio + Pulse. Everything else (Dynamic Resume / Recruiter Tailor / Job Matching / RRM / Counsellor Connect / Verified Credential public page / ATS Enrichment / coordinator chatbot) is V1.x or later. If we cannot ship the must-haves clean, we ship nothing. The MVP is the minimum that produces a verified credential — the rest scales onto that core.</p>
 <h3>For the student</h3>
 <p>Full loop shipped. Pipes are real; polish is uneven.</p>
 <ul>
@@ -501,6 +665,13 @@ Date: 14 May 2026</p>
 <li>Verified Credential URL — signed, anti-tamper, consent-revocable in 60s. Designed and routed; public page is V1.x</li>
 <li>ATS Enrichment — Workday in V1, then Greenhouse / Naukri / Lever / Zoho in V1.x. Match accuracy held above 99%</li>
 <li><strong>Honest limits.</strong> Credential URL not yet a public route. ATS enrichment is V1.x — depends on partnerships. Dynamic per-stage update needs outcome-capture infra (partially wired)</li>
+</ul>
+<p><strong>Why recruiters will actually adopt this (not just another score).</strong></p>
+<ul>
+<li><strong>Screening time saved.</strong> 83% of recruiters already use AI to screen resumes; 88% admit their ATS rejects qualified candidates. The Score lands inside their existing ATS as a <em>pre-augmented</em> signal, not a separate dashboard — it tightens what their AI already does, doesn't add work</li>
+<li><strong>Fewer interview-stage misses.</strong> Resume keyword games produce candidates who pass the screen and fall apart in the interview. A peer-verified, role-tagged evidence pack reduces false-positives at the most expensive stage (recruiter time)</li>
+<li><strong>Tier-2 discovery without sifting through 10,000 resumes.</strong> The Score per role surfaces students from college tiers recruiters can't reach manually. Same effect campus-recruitment teams pay outbound agencies to deliver — at zero cost to the recruiter</li>
+<li><strong>No fraud surface.</strong> Ed25519-signed credential + 2-of-3 outcome verification means a candidate cannot inflate the Score the way they inflate a resume. First time a recruiter catches a Sunstone-verified hire who actually performs, the trust loop compounds</li>
 </ul>
 <h2>Tradeoffs</h2>
 <p><strong>Fine-tuning the LLM is critical.</strong> V1 runs base Llama 3.1 70B with a 2000-word system prompt + 29-chunk RAG corpus. The model drifts run-to-run — ban "hypothetical" → it invents internal company data. Output style is inconsistent. Voice cannot be locked onto Sunstone's pedagogy. V2 — fine-tune Llama 3.1 8B on 200–500 hand-curated quests, deploy on Together AI. Inference prompt drops to ~100 words, cost drops 5–10×, drift falls dramatically. Deferred because dataset curation is 1 week of work.</p>
